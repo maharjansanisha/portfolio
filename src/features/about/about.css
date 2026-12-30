@@ -1,0 +1,193 @@
+/*
+ * Type and motion measured from the Framer reference. Its breakpoints for this
+ * page are 700px, 1025px and 1440px.
+ */
+@layer components {
+  .about-gutter {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .about-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .about-lead {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .about-meta,
+  .about-role {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lighter than the designation above it, at the same size. */
+  .about-organisation {
+    font-weight: 400;
+  }
+
+  .about-meta {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .about-role {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .about-ticker {
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  @media (width >= 43.75rem) {
+    .about-gutter {
+      padding-inline: 1.5rem;
+    }
+
+    .about-title {
+      font-size: 6.25rem;
+    }
+
+    .about-lead {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .about-role {
+      font-size: 1.125rem;
+    }
+
+    .about-ticker {
+      font-size: 3.5rem;
+    }
+  }
+
+  @media (width >= 64.0625rem) {
+    .about-gutter {
+      padding-inline: 2rem;
+    }
+
+    .about-title {
+      font-size: 8.125rem;
+    }
+
+    .about-lead {
+      font-size: 2.375rem;
+      line-height: 1.3;
+    }
+
+    .about-meta {
+      font-size: 1rem;
+    }
+
+    .about-role {
+      font-size: 1.25rem;
+    }
+
+    .about-ticker {
+      font-size: 5rem;
+    }
+  }
+
+  @media (width >= 90rem) {
+    .about-title {
+      font-size: 10rem;
+    }
+
+    .about-lead {
+      font-size: 2.5rem;
+    }
+  }
+}
+
+/*
+ * The reference's entrance spring (stiffness 400, damping 80, mass 1), sampled
+ * over 1.2s.
+ */
+.about-letter,
+.about-lead {
+  --spring: linear(0, 0.091, 0.22, 0.335, 0.434, 0.518, 0.589, 0.65, 0.702, 0.747, 0.784, 0.816, 0.844, 0.867, 0.887, 0.903, 0.918, 0.93, 0.94, 0.949, 0.957, 0.963, 0.969, 0.973, 0.977, 0.981, 0.984, 0.986, 0.988, 0.99, 0.991, 0.993, 0.994, 0.995, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 1);
+}
+
+.about-letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-letter {
+    animation: about-letter-in 1.2s var(--spring) backwards;
+  }
+
+  .about-lead {
+    animation: about-lead-in 1.2s var(--spring) 0.4s backwards;
+  }
+
+  .about-appear[data-appear="waiting"] {
+    opacity: 0;
+    translate: 0 30px;
+  }
+
+  .about-appear[data-appear="shown"] {
+    transition:
+      opacity 600ms var(--ease-standard),
+      translate 600ms var(--ease-standard);
+  }
+
+  .about-ticker-track {
+    animation: about-ticker var(--ticker-duration, 30s) linear infinite;
+  }
+}
+
+@keyframes about-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(150px) skewY(4deg);
+  }
+}
+
+@keyframes about-lead-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+@keyframes about-ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* With reduced motion the line stands still and wraps. */
+@media (prefers-reduced-motion: reduce) {
+  .about-ticker-track,
+  .about-ticker-list:not([aria-hidden]) {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .about-ticker-list:not([aria-hidden]) {
+    flex-shrink: 1;
+    padding-inline: 1rem;
+  }
+
+  .about-ticker-list[aria-hidden] {
+    display: none;
+  }
+
+  .about-ticker-list > li {
+    white-space: normal;
+  }
+}

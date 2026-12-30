@@ -1,6 +1,6 @@
 # Design system
 
-The visual foundation of the portfolio, implemented with Tailwind CSS 4 tokens and a few React primitives. Only the homepage is built.
+The visual foundation of the portfolio, implemented with Tailwind CSS 4 tokens and a few React primitives. The homepage and About page are built.
 
 ## Philosophy
 
@@ -177,6 +177,16 @@ Primitives are in `src/components/ui/`. All are Server Components.
 | `TextLink` | `variant` | `inline`, `standalone` or `nav` |
 | `Divider` | | A thematic break, rendered as `<hr>` |
 
+Site-wide pieces in `src/components/layout/`:
+
+- `SkipLink` targets `#content`.
+- `PageGrain` is the film grain over a whole page.
+- `SiteHeader` shows the logo by default. With `back`, it shows "← Home" instead, for inner pages.
+- `SiteFooter` is the contact footer for inner pages, with details from `siteConfig.contact`.
+- `BlurEdge` softens content that scrolls under a fixed header.
+
+The `text-faded` utility colours secondary text on inner pages: `ink` at 58% in the light theme and 50% in the dark. The reference uses 50% for both, which is under 4.5:1 on the light canvas.
+
 Conventions:
 
 - Buttons are `primary` (solid ink) or `secondary` (surface), with a minimum height of 48px.
@@ -221,7 +231,19 @@ Conventions:
 
 No animation library is installed.
 
-The homepage's title entrance, title swap, tool marquee and phone header rotation are CSS, in `src/features/home/home.css`. The title swap runs from 1024px.
+The homepage's title entrance, title swap and tool marquee are CSS, in `src/features/home/home.css`. The title swap runs from 1024px. The phone header rotation is CSS too, in `src/components/layout/site-header.css`.
+
+The About page follows the reference's motion. Its CSS is in `src/features/about/about.css`.
+
+- The title's letters rise in, and the introduction fades up, on the reference's entrance spring, written as a CSS `linear()` curve.
+- The introduction brightens character by character, from 20% to full opacity, as it scrolls (`text-reveal.tsx`). Unrevealed text is hard to read until you scroll; it matches the reference.
+- The portrait scales from 130% to 100% as it scrolls into view.
+- Work history entries rise in once.
+- The large line of disciplines moves at 60px a second. As in the reference, it has no pause control, so do not claim that the page meets WCAG 2.2.2.
+
+With reduced motion, all of these are off and the line wraps. `prefers-contrast: more` also turns off the text reveal and portrait scaling. The reference's smooth scrolling is not implemented.
+
+The page's type sizes are measured from the reference and set in `about.css`, with its breakpoints of 700, 1025 and 1440px. The footer uses the same breakpoints.
 
 ### Header role rotation
 
@@ -235,9 +257,7 @@ The homepage's title entrance, title swap, tool marquee and phone header rotatio
 
 ## Deferred
 
-These reference features belong to later page work and are not implemented: scroll-linked text reveal, the 300px oversized text style, page transitions, smooth scrolling, parallax, the footer, project tiles and form fields.
-
-Before adding the text reveal, make sure unrevealed text stays readable. The reference dims it to 20% opacity.
+These reference features belong to later page work and are not implemented: the 300px oversized text style, page transitions, smooth scrolling, parallax, project tiles and form fields.
 
 ## Adding to the system
 
