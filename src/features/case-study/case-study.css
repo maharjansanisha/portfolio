@@ -1,0 +1,450 @@
+/*
+ * Sizes and motion measured from the Framer reference's detail page. Its
+ * breakpoints for this page are 700px and 1025px.
+ */
+@layer components {
+  .case-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .case-gutter {
+    padding-inline: 1rem;
+  }
+
+  /* Text sits further in than the images from 700px. */
+  .case-inset {
+    padding-inline: 1rem;
+  }
+
+  .case-opening {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .case-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .case-title,
+  .case-subtitle,
+  .case-text {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .case-title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  /* A word stays whole unless it cannot fit on a line. */
+  .case-title-word {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .case-letter {
+    display: inline-block;
+  }
+
+  .case-subtitle {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .case-text {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .case-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .case-story {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding-top: 1.5rem;
+  }
+
+  .case-story > .case-columns {
+    gap: 1.5rem;
+  }
+
+  .case-gallery,
+  .case-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .case-gallery {
+    width: 100%;
+  }
+
+  .case-figure {
+    width: 100%;
+  }
+
+  .case-caption {
+    padding: 0.75rem 0.25rem 0;
+  }
+
+  /* Phones show every frame at one shape, except those holding phone screens. */
+  .case-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 358 / 290;
+    border-radius: 1rem;
+    background-color: var(--color-media);
+  }
+
+  .case-layer {
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+  }
+
+  .case-frame[data-tall] {
+    aspect-ratio: 358 / calc(627 * var(--screens));
+  }
+
+  /* Whole screenshots, with the margin they drift within. Phones stack them. */
+  .case-screens {
+    position: absolute;
+    inset: 12% 4%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .case-frame[data-tall] > .case-screens {
+    inset-block: calc(8% / var(--screens));
+  }
+
+  .case-screen {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .case-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .case-ticker {
+    overflow: hidden;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .case-ticker-track,
+  .case-ticker-set {
+    display: flex;
+  }
+
+  .case-ticker-track {
+    width: max-content;
+  }
+
+  .case-pager {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .case-pager-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+    transition: opacity var(--transition-duration-slow) var(--ease-settle);
+  }
+
+  .case-pager-next {
+    align-self: flex-end;
+  }
+
+  .case-arrow {
+    display: flex;
+    width: 3rem;
+    justify-content: center;
+  }
+
+  .case-arrow > svg {
+    width: 1.625rem;
+  }
+
+  @media (width >= 43.75rem) {
+    .case-sections {
+      gap: 4rem;
+    }
+
+    .case-gutter {
+      padding-inline: 1.5rem;
+    }
+
+    .case-inset {
+      padding-inline: 3rem;
+    }
+
+    .case-opening {
+      gap: 3rem;
+    }
+
+    .case-heading {
+      gap: 0.75rem;
+    }
+
+    .case-title {
+      font-size: 2.25rem;
+    }
+
+    .case-subtitle {
+      font-size: 1.125rem;
+    }
+
+    .case-columns,
+    .case-story > .case-columns {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .case-column-start {
+      width: 45%;
+    }
+
+    .case-column-end {
+      width: 30%;
+    }
+
+    .case-story {
+      gap: 4rem;
+    }
+
+    .case-story .case-column-start {
+      width: 35%;
+    }
+
+    .case-story .case-column-end {
+      width: 40%;
+    }
+
+    .case-gallery {
+      gap: 1.5rem;
+    }
+
+    .case-pair {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+
+    .case-frame {
+      border-radius: 1.5rem;
+    }
+
+    .case-frame[data-shape="wide"] {
+      aspect-ratio: 1.62;
+    }
+
+    .case-frame[data-shape="pair"] {
+      aspect-ratio: 676 / 850;
+    }
+
+    .case-screens,
+    .case-frame[data-tall] > .case-screens {
+      flex-direction: row;
+      inset-block: 12%;
+      gap: 3%;
+    }
+
+    .case-screen {
+      flex: 0 1 auto;
+      width: auto;
+      height: 100%;
+    }
+
+    .case-layer {
+      top: -15%;
+      left: -5%;
+      width: 110%;
+      height: 130%;
+    }
+
+    .case-ticker {
+      font-size: 3.5rem;
+    }
+
+    .case-pager {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      font-size: 3.5rem;
+    }
+
+    .case-pager-link {
+      gap: 0.5rem;
+    }
+
+    /* A lone "Next" stays on the right. */
+    .case-pager-next {
+      margin-left: auto;
+    }
+
+    .case-arrow {
+      width: 4rem;
+    }
+
+    .case-arrow > svg {
+      width: 3.0625rem;
+    }
+  }
+
+  @media (width >= 64.0625rem) {
+    .case-gutter {
+      padding-inline: 2rem;
+    }
+
+    .case-inset {
+      padding-inline: 5rem;
+    }
+
+    .case-title {
+      font-size: 3rem;
+    }
+
+    .case-subtitle {
+      font-size: 1.25rem;
+    }
+
+    .case-text {
+      font-size: 1rem;
+    }
+
+    .case-column-start {
+      width: 35%;
+    }
+
+    .case-column-end {
+      width: 40%;
+    }
+
+    .case-frame {
+      border-radius: 2rem;
+    }
+
+    .case-ticker {
+      font-size: 5rem;
+    }
+
+    .case-pager {
+      padding-top: 5rem;
+      font-size: 5rem;
+    }
+
+    .case-pager-link {
+      gap: 1rem;
+    }
+
+    .case-arrow {
+      width: 4.5rem;
+    }
+
+    .case-arrow > svg {
+      width: 3.75rem;
+    }
+  }
+}
+
+.case-pager-link:focus-visible {
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .case-pager-link:hover {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The reference's spring (stiffness 400, damping 80, mass 1), sampled over 1.2s. */
+  .case-letter {
+    animation: case-letter-in 1.2s
+      linear(0, 0.091, 0.22, 0.335, 0.434, 0.518, 0.589, 0.65, 0.702, 0.747, 0.784, 0.816, 0.844, 0.867, 0.887, 0.903, 0.918, 0.93, 0.94, 0.949, 0.957, 0.963, 0.969, 0.973, 0.977, 0.981, 0.984, 0.986, 0.988, 0.99, 0.991, 0.993, 0.994, 0.995, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 1)
+      backwards;
+  }
+
+  .case-ticker-track {
+    animation: case-ticker var(--ticker-duration, 30s) linear infinite;
+  }
+}
+
+@keyframes case-letter-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+@keyframes case-ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* With reduced motion the line stands still, showing the phrase once. */
+@media (prefers-reduced-motion: reduce) {
+  .case-ticker-track,
+  .case-ticker-set {
+    width: auto;
+    flex-wrap: wrap;
+    padding-inline: 1rem;
+  }
+
+  .case-ticker-set ~ .case-ticker-set,
+  .case-ticker-set > span ~ span {
+    display: none;
+  }
+
+  .case-ticker-set,
+  .case-ticker-set > span {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .case-ticker-set {
+    padding-inline: 0;
+  }
+}

@@ -1,0 +1,213 @@
+/*
+ * Sizes and motion measured from the Framer reference. Its breakpoints for this
+ * page are 700px and 1025px.
+ */
+@layer components {
+  .portfolio-main {
+    padding-inline: 1rem;
+  }
+
+  .portfolio-intro {
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  /* A hyphenated word never splits, whether or not the words are animated. */
+  .portfolio-word {
+    white-space: nowrap;
+  }
+
+  /* The tile keeps the reference's shape, and grows if its text needs more room. */
+  .portfolio-tile {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    aspect-ratio: 17 / 15;
+    max-height: 40.625rem;
+    padding: 0.5rem 0.5rem 0;
+    border-radius: 1rem;
+    background-color: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    transition: background-color var(--transition-duration-slow) var(--ease-settle);
+  }
+
+  .portfolio-tile[data-layout="wide"] {
+    aspect-ratio: 358 / 336;
+  }
+
+  .portfolio-frame {
+    position: relative;
+    display: block;
+    min-height: 0;
+    flex: 1;
+    transition: scale var(--transition-duration-slow) var(--ease-settle);
+  }
+
+  .portfolio-media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: var(--color-media);
+  }
+
+  .portfolio-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.625rem;
+    padding: 0.875rem 1rem 1.5rem;
+  }
+
+  .portfolio-name,
+  .portfolio-category,
+  .portfolio-details {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .portfolio-name {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .portfolio-category,
+  .portfolio-details {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* Text lines up with the project name inside the tile. */
+  .portfolio-details {
+    display: grid;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem 0;
+  }
+
+  @media (width >= 43.75rem) {
+    .portfolio-main {
+      padding-inline: 1.5rem;
+    }
+
+    .portfolio-intro {
+      font-size: 2.25rem;
+    }
+
+    .portfolio-tile[data-layout="wide"] {
+      aspect-ratio: 43 / 25;
+      max-height: 53.125rem;
+    }
+
+    .portfolio-caption {
+      padding-top: 1.125rem;
+    }
+
+    .portfolio-name {
+      font-size: 1.125rem;
+    }
+
+    .portfolio-details[data-layout="wide"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (width >= 64.0625rem) {
+    .portfolio-main {
+      padding-inline: 2rem;
+    }
+
+    .portfolio-intro {
+      max-width: 70%;
+      font-size: 3rem;
+    }
+
+    .portfolio-tile {
+      padding: 1rem 1rem 0;
+      border-radius: 1.5rem;
+    }
+
+    .portfolio-media {
+      border-radius: 1rem;
+    }
+
+    .portfolio-caption {
+      padding: 1rem 1.5rem 1.5rem;
+    }
+
+    .portfolio-name {
+      font-size: 1.25rem;
+    }
+
+    .portfolio-category,
+    .portfolio-details {
+      font-size: 1rem;
+    }
+
+    .portfolio-details {
+      padding: 1rem 2.5rem 0;
+    }
+  }
+}
+
+/*
+ * A very narrow screen, or large text on a phone. Names wrap, side padding gives
+ * way to the text, and the image keeps some height while the tile grows.
+ */
+@media (width < 20rem) {
+  .portfolio-frame {
+    min-height: 6rem;
+  }
+
+  /* A long word may have to break to stay on screen. */
+  .portfolio-name span span,
+  .portfolio-word {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .portfolio-caption,
+  .portfolio-details {
+    padding-inline: min(1rem, 5vw);
+  }
+}
+
+/* Pointing at a tile, or focusing it, draws the image in and lightens the tile. */
+.portfolio-tile:focus-visible {
+  background-color: color-mix(in srgb, var(--color-ink) 2%, transparent);
+}
+
+.portfolio-tile:focus-visible .portfolio-frame {
+  scale: 0.98;
+}
+
+@media (hover: hover) {
+  .portfolio-tile:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 2%, transparent);
+  }
+
+  .portfolio-tile:hover .portfolio-frame {
+    scale: 0.98;
+  }
+}
+
+/* The reference's spring (stiffness 400, damping 80, mass 1), sampled over 1.2s. */
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-word {
+    display: inline-block;
+    animation: portfolio-word-in 1.2s
+      linear(0, 0.091, 0.22, 0.335, 0.434, 0.518, 0.589, 0.65, 0.702, 0.747, 0.784, 0.816, 0.844, 0.867, 0.887, 0.903, 0.918, 0.93, 0.94, 0.949, 0.957, 0.963, 0.969, 0.973, 0.977, 0.981, 0.984, 0.986, 0.988, 0.99, 0.991, 0.993, 0.994, 0.995, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 1)
+      backwards;
+  }
+}
+
+@keyframes portfolio-word-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
