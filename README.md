@@ -2,7 +2,7 @@
 
 Personal portfolio for [maharjansanisha.com.np](https://maharjansanisha.com.np), showcasing product design work backed by frontend and full-stack development experience.
 
-> Status: the homepage and About page are built; other pages are not. The résumé is still missing (see `src/data/home.ts`). The domain is not connected and nothing is deployed.
+> Status: the homepage, About page and portfolio listing are built. The Dhamma Digital case study is written, but five of its seven images are still placeholders, and permission to show the app's screens has to be confirmed before it is published. The other projects have no case study yet. The résumé is still missing (see `src/data/home.ts`). The domain is not connected and nothing is deployed.
 
 ## Stack
 
@@ -68,6 +68,7 @@ The variables work only when `NODE_ENV` is `development`, as under `npm run dev`
 | `npm run lint`      | Run ESLint; warnings fail the run            |
 | `npm run typecheck` | Generate route types, then run TypeScript    |
 | `npm run check`     | Run lint and type checks                     |
+| `npm test`          | Test the content and the built pages; run `npm run build` first |
 
 ## Documentation
 

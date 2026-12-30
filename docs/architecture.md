@@ -9,16 +9,18 @@ Folders are created when their first file is needed, so the repository has no em
 | Path                     | Responsibility                                                              |
 | ------------------------ | --------------------------------------------------------------------------- |
 | `src/app/`               | Routing only: pages, layouts, metadata and global styles. Composes features |
-| `src/features/<name>/`   | Sections, components, logic and types for one area (`home`, `projects`, `about`) |
+| `src/features/<name>/`   | Sections, components, logic and types for one area (`home`, `about`, `portfolio`, `case-study`) |
 | `src/components/layout/` | Site-wide structure such as the header, footer and navigation               |
 | `src/components/ui/`     | Generic UI primitives with no portfolio-specific knowledge                  |
 | `src/components/shared/` | Portfolio-aware components used by two or more features                     |
 | `src/config/`            | Site-wide settings such as name, URL and navigation                         |
-| `src/data/`              | Typed content, such as the project list, kept separate from presentation    |
+| `src/data/`              | Typed content, such as the project list and case studies, kept separate from presentation |
 | `src/styles/`            | Design tokens, base element styles and composite utilities                   |
 | `src/hooks/`             | React hooks used across features                                            |
 | `src/lib/`               | Framework-independent utilities used across features                        |
 | `src/types/`             | Types shared across features                                                |
+| `src/proxy.ts`           | Sends unknown project addresses to the 404 page before rendering starts     |
+| `tests/`                 | Node tests for the content and the prerendered pages                        |
 | `public/images/`         | Static images served by URL                                                 |
 | `public/fonts/`          | Self-hosted font files, if needed; load them with `next/font/local`         |
 | `docs/`                  | Project documentation                                                       |

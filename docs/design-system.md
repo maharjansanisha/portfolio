@@ -1,6 +1,6 @@
 # Design system
 
-The visual foundation of the portfolio, implemented with Tailwind CSS 4 tokens and a few React primitives. The homepage and About page are built.
+The visual foundation of the portfolio, implemented with Tailwind CSS 4 tokens and a few React primitives. The homepage, About page, portfolio listing and case study page are built.
 
 ## Philosophy
 
@@ -181,7 +181,8 @@ Site-wide pieces in `src/components/layout/`:
 
 - `SkipLink` targets `#content`.
 - `PageGrain` is the film grain over a whole page.
-- `SiteHeader` shows the logo by default. With `back`, it shows "← Home" instead, for inner pages.
+- `SiteHeader` shows the logo by default. With `back`, it shows a back link instead, for inner pages: "← Home", or the link given as `{ href, label }`.
+- `InnerHeader` is `SiteHeader` fixed over the page and difference-blended, as in the reference. The portfolio pages use it; the About page still has its own copy of the same wrapper.
 - `SiteFooter` is the contact footer for inner pages, with details from `siteConfig.contact`.
 - `BlurEdge` softens content that scrolls under a fixed header.
 
@@ -245,6 +246,19 @@ With reduced motion, all of these are off and the line wraps. `prefers-contrast:
 
 The page's type sizes are measured from the reference and set in `about.css`, with its breakpoints of 700, 1025 and 1440px. The footer uses the same breakpoints.
 
+The portfolio pages follow the reference's motion too. Their CSS is in `src/features/portfolio/portfolio.css` and `src/features/case-study/case-study.css`.
+
+- Listing tiles ease from 110% to 100% as they scroll into view.
+- Case study images drift by 15% of the scrolled distance, or 10% on phones. Whole screenshots drift only within their margin, so they are never cut off.
+- The case study title's letters rise in once.
+- The line that leads into the story moves at 60px a second. It has no pause control either, so the WCAG 2.2.2 limitation applies here as well.
+
+With reduced motion, all of these are off and the line shows its phrase once.
+
+### Case study images
+
+A frame shows either one cropped image (`cover`) or whole screenshots (`screens`). On phones, frames of phone screenshots are taller and stack them, so their text stays readable. Sizes to supply are in `src/data/case-studies/types.ts`.
+
 ### Header role rotation
 
 `RoleRotator`, in `src/components/layout/`, uses JavaScript to show the roles in `siteConfig.roles` one at a time, in order. CSS transitions move and fade them.
@@ -257,7 +271,7 @@ The page's type sizes are measured from the reference and set in `about.css`, wi
 
 ## Deferred
 
-These reference features belong to later page work and are not implemented: the 300px oversized text style, page transitions, smooth scrolling, parallax, project tiles and form fields.
+These reference features belong to later page work and are not implemented: the 300px oversized text style, page transitions, smooth scrolling and form fields.
 
 ## Adding to the system
 
