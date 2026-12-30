@@ -4,20 +4,23 @@ The project is organised by feature. Routes stay thin, and each feature owns the
 
 ## Folders
 
-Folders are created when their first file is needed, so the repository has no empty placeholders. Today only `src/app` and `src/config` exist.
+Folders are created when their first file is needed, so the repository has no empty placeholders.
 
 | Path                     | Responsibility                                                              |
 | ------------------------ | --------------------------------------------------------------------------- |
 | `src/app/`               | Routing only: pages, layouts, metadata and global styles. Composes features |
-| `src/features/<name>/`   | Sections, components, logic and types for one area (`home`, `projects`, `about`) |
+| `src/features/<name>/`   | Sections, components, logic and types for one area (`home`, `about`, `portfolio`, `case-study`) |
 | `src/components/layout/` | Site-wide structure such as the header, footer and navigation               |
 | `src/components/ui/`     | Generic UI primitives with no portfolio-specific knowledge                  |
 | `src/components/shared/` | Portfolio-aware components used by two or more features                     |
 | `src/config/`            | Site-wide settings such as name, URL and navigation                         |
-| `src/data/`              | Typed content, such as the project list, kept separate from presentation    |
+| `src/data/`              | Typed content, such as the project list and case studies, kept separate from presentation |
+| `src/styles/`            | Design tokens, base element styles and composite utilities                   |
 | `src/hooks/`             | React hooks used across features                                            |
 | `src/lib/`               | Framework-independent utilities used across features                        |
 | `src/types/`             | Types shared across features                                                |
+| `src/proxy.ts`           | Sends unknown project addresses to the 404 page before rendering starts     |
+| `tests/`                 | Node tests for the content and the prerendered pages                        |
 | `public/images/`         | Static images served by URL                                                 |
 | `public/fonts/`          | Self-hosted font files, if needed; load them with `next/font/local`         |
 | `docs/`                  | Project documentation                                                       |
@@ -68,7 +71,7 @@ These rules are conventions checked in review. ESLint does not enforce them.
 
 ### Styling
 
-- Use Tailwind utilities. Define design tokens with `@theme` in `src/app/globals.css`.
+- Use Tailwind utilities. Design tokens live in `src/styles/tokens/`, imported by `src/app/globals.css`. See the [design system](design-system.md).
 - Avoid inline styles unless a value is only known at runtime.
 
 ### Accessibility
