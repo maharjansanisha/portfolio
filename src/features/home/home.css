@@ -1,20 +1,5 @@
 /* Homepage motion and effects that utilities cannot express cleanly. */
 
-/* Film grain over the whole page. */
-body:has(.home-grain) {
-  background-color: var(--color-grain-base);
-}
-
-.home-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  background: url("/images/textures/grain.png") repeat;
-  background-size: 4rem auto;
-  opacity: 0.08;
-}
-
 /* Title: letters rise in once on load. */
 .hero-letter {
   display: inline-block;
@@ -110,48 +95,5 @@ body:has(.home-grain) {
 
   .tool-marquee-track > [aria-hidden] {
     display: none;
-  }
-}
-
-/* Phone header: the role and local time alternate every 3 seconds. */
-@media (width < 43.75rem) {
-  .header-rotator > * {
-    grid-area: 1 / 1;
-    animation: header-rotate 6s var(--ease-settle) infinite backwards;
-  }
-
-  .header-rotator > :last-child {
-    animation-delay: -3s;
-  }
-}
-
-@keyframes header-rotate {
-  0%,
-  45% {
-    opacity: 1;
-    transform: none;
-  }
-  50% {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-  51%,
-  95% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* With reduced motion, show both lines at once instead of alternating. */
-@media (width < 43.75rem) and (prefers-reduced-motion: reduce) {
-  .header-rotator > * {
-    grid-area: auto;
-    animation: none;
-    font-size: var(--text-caption);
-    line-height: 1.2;
   }
 }

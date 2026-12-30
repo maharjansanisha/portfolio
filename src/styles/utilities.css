@@ -80,3 +80,14 @@
     text-decoration-line: underline;
   }
 }
+
+/*
+ * Secondary text on inner pages. The reference uses 50% opacity; in the light
+ * theme that is under 4.5:1, so it is raised to 58% there.
+ */
+@utility text-faded {
+  color: light-dark(
+    color-mix(in srgb, var(--color-ink) 58%, transparent),
+    color-mix(in srgb, var(--color-ink) 50%, transparent)
+  );
+}
