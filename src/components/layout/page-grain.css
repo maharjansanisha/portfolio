@@ -1,0 +1,14 @@
+/* Film grain over the whole page. */
+body:has(.page-grain) {
+  background-color: var(--color-grain-base);
+}
+
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: url("/images/textures/grain.png") repeat;
+  background-size: 4rem auto;
+  opacity: 0.08;
+}

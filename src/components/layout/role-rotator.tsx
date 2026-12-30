@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 const intervalMs = 2800;
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-/** Where the role shares one slot with the local time: see `home.css`. */
+/** Where the role shares one slot with the local time: see `site-header.css`. */
 const sharedSlotQuery = "(width < 43.75rem)";
 
 function useMediaQuery(query: string, serverValue: boolean) {
